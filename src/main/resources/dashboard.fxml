@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns="http://javafx.com" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@css/style.css" fx:controller="main.java.controller.KassirController">
+ <top><HBox alignment="CENTER_LEFT" spacing="14" styleClass="topbar"><padding><Insets top="16" right="22" bottom="16" left="22"/></padding>
+  <VBox spacing="3"><Label text="SUK IYOTAK" styleClass="brand-title"/><Label text="Kantin Universitas Tarumanegara" styleClass="subtitle"/></VBox><Region HBox.hgrow="ALWAYS"/><Label fx:id="userLabel" styleClass="user-label"/><Button text="Keluar" onAction="#handleLogout" styleClass="quiet-button"/>
+ </HBox></top>
+ <center><TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+  <Tab text="Menu &amp; Stok"><VBox spacing="14"><padding><Insets top="20" right="22" bottom="22" left="22"/></padding>
+   <HBox alignment="CENTER_LEFT" spacing="12"><Label text="Daftar menu dan stok" styleClass="section-title"/><Region HBox.hgrow="ALWAYS"/><Button text="Muat ulang" onAction="#refreshMenu" styleClass="quiet-button"/></HBox>
+   <TableView fx:id="menuTable" VBox.vgrow="ALWAYS"><columns>
+    <TableColumn fx:id="menuNameColumn" text="Nama Minuman" prefWidth="300"/><TableColumn fx:id="tinyColumn" text="Harga Tiny" prefWidth="150"/><TableColumn fx:id="monsterColumn" text="Harga Monster" prefWidth="160"/><TableColumn fx:id="stockColumn" text="Stok" prefWidth="110"/>
+   </columns></TableView>
+   <VBox spacing="8">
+    <Label text="Tambah Menu Baru" styleClass="section-title"/>
+    <GridPane hgap="10" vgap="6">
+     <columnConstraints>
+      <ColumnConstraints hgrow="ALWAYS" minWidth="180"/>
+      <ColumnConstraints hgrow="ALWAYS" minWidth="130"/>
+      <ColumnConstraints hgrow="ALWAYS" minWidth="150"/>
+      <ColumnConstraints hgrow="ALWAYS" minWidth="100"/>
+      <ColumnConstraints minWidth="130"/>
+     </columnConstraints>
+     <children>
+      <Label text="Nama menu" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+      <Label text="Harga Tiny (Rp)" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+      <Label text="Harga Monster (Rp)" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+      <Label text="Stok awal" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+      <TextField fx:id="newMenuNameField" promptText="Contoh: Darmi Matcha" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+      <TextField fx:id="newMenuTinyPriceField" promptText="14000" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+      <TextField fx:id="newMenuMonsterPriceField" promptText="17000" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+      <TextField fx:id="newMenuStockField" promptText="50" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+      <Button text="Tambah Menu" onAction="#handleAddMenu" styleClass="primary-button" maxWidth="Infinity" GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+     </children>
+    </GridPane>
+   </VBox>
+   <HBox alignment="CENTER_LEFT" spacing="10"><Label text="Tambah stok untuk pilihan:"/><TextField fx:id="stockAddField" promptText="Jumlah" prefWidth="110"/><Button text="Tambah Stok" onAction="#handleAddStock" styleClass="primary-button"/><Label fx:id="statusLabel" styleClass="status-label"/></HBox>
+  </VBox></Tab>
+  <Tab text="Kasir"><SplitPane dividerPositions="0.58"><items>
+   <VBox spacing="13"><padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+    <Label text="Buat Penjualan" styleClass="section-title"/>
+    <GridPane hgap="10" vgap="10"><children>
+     <Label text="Minuman" GridPane.rowIndex="0"/><ComboBox fx:id="menuChoice" promptText="Pilih minuman" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+     <Label text="Ukuran" GridPane.rowIndex="1"/><ComboBox fx:id="sizeChoice" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+     <Label text="Jumlah" GridPane.rowIndex="2"/><TextField fx:id="quantityField" promptText="1" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+     <Label text="Level gula" GridPane.rowIndex="3"/><ComboBox fx:id="sugarChoice" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+     <Label text="Level es" GridPane.rowIndex="4"/><ComboBox fx:id="iceChoice" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+    </children></GridPane>
+    <Button text="Tambah ke Keranjang" onAction="#handleAddToCart" styleClass="primary-button" maxWidth="Infinity"/>
+    <TableView fx:id="cartTable" VBox.vgrow="ALWAYS"><columns><TableColumn fx:id="cartItemColumn" text="Item dan kustomisasi" prefWidth="270"/><TableColumn fx:id="cartQtyColumn" text="Qty" prefWidth="60"/><TableColumn fx:id="cartSubtotalColumn" text="Subtotal" prefWidth="110"/></columns></TableView>
+    <Button text="Hapus item terpilih" onAction="#handleRemoveCartItem" styleClass="quiet-button"/>
+    <GridPane hgap="8" vgap="6"><children>
+     <Label text="Jenis order" GridPane.rowIndex="0"/><ComboBox fx:id="orderChoice" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+     <Label text="Pembayaran" GridPane.rowIndex="1"/><ComboBox fx:id="paymentChoice" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+     <CheckBox fx:id="voucherCheck" text="Voucher gratis Darmi Plain (Tiny)" GridPane.columnSpan="2" GridPane.rowIndex="2"/>
+    </children></GridPane>
+    <HBox alignment="CENTER_RIGHT" spacing="18"><Label text="Subtotal"/><Label fx:id="subtotalLabel"/><Label text="Pajak 10%"/><Label fx:id="taxLabel"/><Label text="TOTAL" styleClass="total-caption"/><Label fx:id="totalLabel" styleClass="total-value"/></HBox>
+    <HBox spacing="10"><Button text="Pratinjau Struk" onAction="#handlePreviewReceipt" styleClass="quiet-button"/><Button text="Simpan Penjualan" onAction="#handleSaveSale" styleClass="primary-button"/><Button text="Cetak" onAction="#handlePrintReceipt" styleClass="quiet-button"/></HBox>
+   </VBox>
+   <VBox fx:id="receiptPreviewBox" spacing="8"><padding><Insets top="18" right="18" bottom="18" left="18"/></padding><Label text="Pratinjau Struk" styleClass="section-title"/><TextArea fx:id="receiptArea" editable="false" wrapText="false" prefRowCount="17" styleClass="receipt-area"/><Label text="Scan QR untuk melihat ringkasan struk" styleClass="subtitle"/><ImageView fx:id="qrCodeImage" fitWidth="112" fitHeight="112" preserveRatio="true" smooth="false"/></VBox>
+  </items></SplitPane></Tab>
+  <Tab text="Riwayat"><VBox spacing="14"><padding><Insets top="20" right="22" bottom="22" left="22"/></padding><HBox alignment="CENTER_LEFT"><Label text="Riwayat Transaksi" styleClass="section-title"/><Region HBox.hgrow="ALWAYS"/><Button text="Muat ulang" onAction="#refreshHistory" styleClass="quiet-button"/></HBox>
+   <TableView fx:id="historyTable" VBox.vgrow="ALWAYS"><columns><TableColumn fx:id="notaColumn" text="No. Nota" prefWidth="210"/><TableColumn fx:id="timeColumn" text="Waktu" prefWidth="190"/><TableColumn fx:id="orderColumn" text="Jenis Order" prefWidth="180"/><TableColumn fx:id="totalColumn" text="Total" prefWidth="160"/><TableColumn fx:id="payColumn" text="Pembayaran" prefWidth="170"/></columns></TableView>
+  </VBox></Tab>
+ </TabPane></center>
+</BorderPane>

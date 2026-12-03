@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<StackPane xmlns="http://javafx.com" xmlns:fx="http://javafx.com/fxml/1" stylesheets="@css/style.css" fx:controller="main.java.controller.LoginController">
+    <VBox alignment="CENTER" spacing="16" maxWidth="390" styleClass="login-card">
+        <padding><Insets top="32" right="34" bottom="32" left="34"/></padding>
+        <Label text="SUK IYOTAK" styleClass="brand-title"/>
+        <Label text="Sistem Kasir Minuman" styleClass="subtitle"/>
+        <Separator/>
+        <TextField fx:id="usernameField" promptText="Username" maxWidth="Infinity"/>
+        <PasswordField fx:id="passwordField" promptText="Password" maxWidth="Infinity" onAction="#handleLogin"/>
+        <Button text="MASUK" onAction="#handleLogin" maxWidth="Infinity" styleClass="primary-button"/>
+        <Label fx:id="errorLabel" wrapText="true" styleClass="error-text"/>
+    </VBox>
+</StackPane>
